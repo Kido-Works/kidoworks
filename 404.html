@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Kido Works</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.5rem;
+        background: #f6f1e7;
+        color: #1c1916;
+        font-family: Georgia, "Iowan Old Style", serif;
+      }
+      a { color: inherit; }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        background: #c4472f;
+        color: #f6f1e7;
+        text-decoration: none;
+      }
+      main { max-width: 40rem; }
+      h1 {
+        margin: 1.5rem 0 0.75rem;
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 560;
+        letter-spacing: -0.04em;
+        line-height: 0.92;
+      }
+      p { font-family: "Segoe UI", sans-serif; font-size: 1.1rem; line-height: 1.5; max-width: 32rem; }
+      .home {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.8rem 1rem;
+        background: #1c1916;
+        color: #f6f1e7;
+        text-decoration: none;
+        font-family: "Segoe UI", sans-serif;
+      }
+      footer { font-family: "Segoe UI", sans-serif; color: #5e564c; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="mark" id="mark" href="https://kido.works/" aria-label="Kido Works">起</a>
+    </header>
+    <main>
+      <h1>This page is not here.</h1>
+      <p>Nothing lives at this address. Kido Works is still where you left it.</p>
+      <a class="home" id="home" href="https://kido.works/">Back to Kido Works</a>
+    </main>
+    <footer>Kido Works</footer>
+    <script>
+      (function () {
+        var parts = location.pathname.split("/").filter(Boolean);
+        var base = "/";
+        if (location.hostname.endsWith("github.io") && parts.length) {
+          base = "/" + parts[0] + "/";
+        }
+        document.getElementById("home").href = base;
+        document.getElementById("mark").href = base;
+      })();
+    </script>
+  </body>
+</html>
