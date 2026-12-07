@@ -101,8 +101,48 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var tiltFrame = 0;
 
+    // The bottom of a card is below the fold while it is the one in view.
+    // Stretch every sheet to the tallest so a shorter card cannot leave the
+    // one behind it showing when they stack.
+    function equalizeCards() {
+      var sticky = getComputedStyle(cards[0]).position === "sticky";
+      cards.forEach(function (card) {
+        card.style.minHeight = "";
+      });
+      sheets.forEach(function (sheet) {
+        if (sheet) sheet.style.minHeight = "";
+      });
+      if (!sticky) return;
+      var max = 0;
+      sheets.forEach(function (sheet) {
+        if (!sheet) return;
+        max = Math.max(max, sheet.offsetHeight);
+      });
+      var height = max + "px";
+      sheets.forEach(function (sheet) {
+        if (sheet) sheet.style.minHeight = height;
+      });
+    }
+
+    function stackCards() {
+      if (!cards.length) return;
+      var sticky = getComputedStyle(cards[0]).position === "sticky";
+      var stickyTop = parseFloat(getComputedStyle(cards[0]).top) || 0;
+      var front = 0;
+      if (sticky) {
+        cards.forEach(function (card, index) {
+          if (card.getBoundingClientRect().top <= stickyTop + 2) front = index;
+        });
+      }
+      cards.forEach(function (card, index) {
+        card.classList.toggle("is-behind", index < front);
+        card.classList.toggle("is-front", index === front && front > 0);
+      });
+    }
+
     function tiltCards() {
       tiltFrame = 0;
+      stackCards();
       var flat = reduceMotion.matches || !tiltQuery.matches;
       if (flat || !cards.length) {
         sheets.forEach(function (sheet) {
@@ -136,11 +176,20 @@
       tiltFrame = requestAnimationFrame(tiltCards);
     }
 
+    function refreshStack() {
+      equalizeCards();
+      requestTilt();
+    }
+
     window.addEventListener("scroll", requestTilt, { passive: true });
-    window.addEventListener("resize", requestTilt);
-    tiltQuery.addEventListener("change", requestTilt);
-    reduceMotion.addEventListener("change", requestTilt);
-    requestTilt();
+    window.addEventListener("resize", refreshStack);
+    tiltQuery.addEventListener("change", refreshStack);
+    reduceMotion.addEventListener("change", refreshStack);
+    stack.querySelectorAll("img").forEach(function (img) {
+      if (img.complete) return;
+      img.addEventListener("load", refreshStack);
+    });
+    refreshStack();
   }
 
   document.querySelectorAll("[data-interest]").forEach(function (link) {

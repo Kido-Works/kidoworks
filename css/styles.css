@@ -30,7 +30,7 @@ html {
 }
 
 body.nav-open {
-  overflow: hidden;
+  overflow: clip;
 }
 
 body {
@@ -165,8 +165,16 @@ a {
   gap: 1rem;
   min-height: var(--header);
   padding: 0.75rem var(--pad);
-  background: rgba(246, 241, 231, 0.86);
+  background: transparent;
   border-bottom: 1px solid transparent;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(246, 241, 231, 0.86);
   backdrop-filter: blur(14px);
 }
 
@@ -202,6 +210,8 @@ a {
 }
 
 .site-nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 1.35rem;
@@ -634,6 +644,7 @@ a {
 
 /* Rotate the sheet, not the sticky article. A transform on the sticky box would unpin it. */
 .work__stack .case__sheet {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: auto;
@@ -646,6 +657,27 @@ a {
     0 0.35rem 0.8rem rgba(28, 25, 22, 0.08),
     0 1.5rem 3.4rem rgba(28, 25, 22, 0.18);
   transform-origin: 50% 90%;
+}
+
+.work__stack .case__sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(28, 25, 22, 0.46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.work__stack .case.is-behind .case__sheet::after {
+  opacity: 1;
+}
+
+.work__stack .case.is-front .case__sheet {
+  box-shadow:
+    0 0.85rem 1.6rem rgba(28, 25, 22, 0.2),
+    0 1.8rem 3.6rem rgba(28, 25, 22, 0.28);
 }
 
 .work__stack .case:nth-child(2) {
@@ -1181,6 +1213,7 @@ a {
 
 @media (max-width: 980px) {
   .band__intro,
+  .band--faq .band__intro,
   .principle__inner,
   .contact__inner,
   .service,
@@ -1324,7 +1357,8 @@ a {
   .site-nav,
   .nav-toggle__bars,
   .nav-toggle__bars::before,
-  .nav-toggle__bars::after {
+  .nav-toggle__bars::after,
+  .case__sheet::after {
     animation: none !important;
     transition: none !important;
   }
