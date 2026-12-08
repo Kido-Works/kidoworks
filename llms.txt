@@ -1,0 +1,27 @@
+# Kido Works
+
+> Kido Works is a product studio that designs and builds web and mobile apps, APIs, and AI integrations, from the first version through launch. The company is registered as KIDO WORKS (Pty) Ltd. Contact: hello@kido.works
+
+## Services
+
+- Web and mobile applications: websites, web apps, and iOS and Android apps, including sign-in, payments, and admin dashboards.
+- APIs: connecting products to payment providers, accounting software, and partner apps, and building APIs partners can plug into.
+- AI integrations: assistants that answer from a business's own documents, and automatic reading of forms, emails, and uploads, with a person checking anything the AI is unsure of.
+- Product design: user research, screen designs, clickable prototypes, and design systems.
+
+## Selected work
+
+- Tuckpass: ordering and payments for South African school tuck shops. Kido Works built it end to end: parent ordering, prepaid wallets and tabs, and the canteen staff dashboard, on web and mobile.
+- Semata: an AI hiring platform that assesses how candidates work. Kido Works built the initial MVP and tested it with a design partner on real hiring roles.
+- Admyt: ticketless parking that charges drivers on exit. Kido Works implemented the rebrand across the landing page and the web and mobile app UI.
+
+## How projects work
+
+- A project starts with a call, followed by a written proposal covering scope, timeline, and cost.
+- Kido Works can lead a build or work alongside a client's designers and engineers.
+- After launch, the team stays on through the first weeks of real use. Ongoing support is a separate agreement.
+
+## Links
+
+- [Home](https://kido.works/)
+- [Email](mailto:hello@kido.works)
