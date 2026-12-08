@@ -1,6 +1,6 @@
 # Kido Works
 
-> Kido Works is a product studio that designs and builds web and mobile apps, APIs, and AI integrations, from the first version through launch. The company is registered as KIDO WORKS (Pty) Ltd. Contact: hello@kido.works
+> Kido Works (輝度, brightness) is a product studio that designs and builds web and mobile apps, APIs, and AI integrations, then ships a first version people can use. Registered as KIDO WORKS (Pty) Ltd. Contact: hello@kido.works
 
 ## Services
 

@@ -1,6 +1,6 @@
 # Kido Works
 
-Marketing site for Kido Works. Tagline: Launching bold software from day one. The name is 輝度, brightness. The company is registered as KIDO WORKS (Pty) Ltd.
+Marketing site for Kido Works. Tagline: Brightness from day one. The name is 輝度, brightness. The company is registered as KIDO WORKS (Pty) Ltd.
 
 The public site is [https://kido.works](https://kido.works).
 
