@@ -23,5 +23,6 @@
 
 ## Links
 
-- [Home](https://kido.works/)
+- [Home (English)](https://kido.works/)
+- [Home (Afrikaans)](https://kido.works/af/)
 - [Email](mailto:hello@kido.works)
