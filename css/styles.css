@@ -645,8 +645,10 @@ a {
 /* Rotate the sheet, not the sticky article. A transform on the sticky box would unpin it. */
 .work__stack .case__sheet {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
   height: auto;
   padding: clamp(1rem, 2vw, 1.4rem);
   overflow: hidden;
@@ -711,11 +713,11 @@ a {
 }
 
 .case__intro {
-  display: grid;
-  grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
-  gap: 1.25rem 2rem;
-  align-items: end;
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 0;
 }
 
 .case__logo {
@@ -752,10 +754,46 @@ a {
   line-height: 1.05;
 }
 
-.case__intro p:last-child {
-  max-width: 40rem;
+.case__intro p {
   font-weight: 300;
   color: var(--ink-soft);
+}
+
+.case__role {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.case__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--seal);
+}
+
+.case__intro .case__label {
+  font-weight: 500;
+  color: var(--seal);
+}
+
+.case__label span {
+  color: var(--ink-soft);
+}
+
+.case__label span::before {
+  content: "·";
+  margin-right: 0.6rem;
+  color: var(--line);
+}
+
+.case__role p:last-child {
+  color: var(--ink);
 }
 
 .case__shots {
@@ -1145,6 +1183,7 @@ a {
     justify-self: start;
   }
 
+  .work__stack .case__sheet,
   .case__intro,
   .case__shots,
   .work__grid {
