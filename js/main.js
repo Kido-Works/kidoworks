@@ -3,9 +3,6 @@
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");
   var year = document.querySelector("[data-year]");
-  var form = document.querySelector("[data-form]");
-  var note = document.querySelector("[data-form-note]");
-  var email = "hello@kido.works";
 
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -192,13 +189,6 @@
     refreshStack();
   }
 
-  document.querySelectorAll("[data-interest]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      var select = document.querySelector("#need");
-      if (select) select.value = link.getAttribute("data-interest");
-    });
-  });
-
   var faq = document.querySelector("[data-faq]");
   if (faq) {
     faq.querySelectorAll("button").forEach(function (button) {
@@ -217,29 +207,4 @@
     });
   }
 
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var data = new FormData(form);
-      var body = [
-        "Name: " + (data.get("name") || ""),
-        "Email: " + (data.get("email") || ""),
-        "Organization: " + (data.get("organization") || ""),
-        "Need: " + (data.get("need") || ""),
-        "",
-        String(data.get("message") || ""),
-      ].join("\n");
-      var href =
-        "mailto:" +
-        email +
-        "?subject=" +
-        encodeURIComponent("A project for Kido Works") +
-        "&body=" +
-        encodeURIComponent(body);
-      if (note) {
-        note.textContent = "Opening your email app with this note.";
-      }
-      window.location.href = href;
-    });
-  }
 })();

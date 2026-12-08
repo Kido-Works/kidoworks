@@ -1,12 +1,12 @@
 # Kido Works
 
-Marketing site for Kido Works. Tagline: Launching bold software from day one. The name is 起動, to start or boot a system.
+Marketing site for Kido Works. Tagline: Launching bold software from day one. The name is 輝度, brightness. The company is registered as KIDO WORKS (Pty) Ltd.
 
 The public site is [https://kido.works](https://kido.works).
 
 Static HTML, CSS, and JavaScript. It deploys to GitHub Pages with no build step.
 
-The contact address used throughout the site is `hello@kido.works`. Change that string in `index.html` and `js/main.js` if the inbox is different.
+The contact address used throughout the site is `hello@kido.works`. The contact button opens that address in the visitor's mail app. Change the address in `index.html` if the inbox is different.
 
 ## Deploy to GitHub Pages
 
