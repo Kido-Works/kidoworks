@@ -8,17 +8,23 @@
 - APIs: connecting products to payment providers, accounting software, and partner apps, and building APIs partners can plug into.
 - AI integrations: assistants that answer from a business's own documents, and automatic reading of forms, emails, and uploads, with a person checking anything the AI is unsure of.
 - Product design: user research, screen designs, clickable prototypes, and design systems.
+- Vibe-coded apps: audit AI-generated prototypes, harden them for production (auth, data, hosting, monitoring), and ship a codebase the client can own.
 
 ## Selected work
 
 - Tuckpass: ordering and payments for South African school tuck shops. Kido Works built it end to end: parent ordering, prepaid wallets and tabs, and the canteen staff dashboard, on web and mobile.
-- Semata: an AI hiring platform that assesses how candidates work. Kido Works built the initial MVP and tested it with a design partner on real hiring roles.
-- Admyt: ticketless parking that charges drivers on exit. Kido Works implemented the rebrand across the landing page and the web and mobile app UI.
+
+## For agencies
+
+- Kido Works also works with design, marketing, and digital agencies as white-label or co-branded overflow capacity under NDA.
+- Typical partner work: Figma-to-production frontends and MVPs, design overflow, and builds structured for search engines and AI agents.
+- Based in South Africa (UTC+2) with live overlap across Europe, the UK, and the Middle East, plus afternoon overlap with the US East Coast.
+- Public attribution is optional. Contact: hello@kido.works
 
 ## How projects work
 
 - A project starts with a call, followed by a written proposal covering scope, timeline, and cost.
-- Kido Works can lead a build or work alongside a client's designers and engineers.
+- Kido Works can lead a build or work alongside a client's designers and engineers — including agencies folding the studio into a client delivery.
 - After launch, the team stays on through the first weeks of real use. Ongoing support is a separate agreement.
 
 ## Links

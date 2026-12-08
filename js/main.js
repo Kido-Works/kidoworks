@@ -86,11 +86,11 @@
     });
   }
 
-  var stack = document.querySelector(".work__stack");
+  var stack = document.querySelector(".card-stack");
   if (stack) {
-    var cards = Array.prototype.slice.call(stack.querySelectorAll(".case"));
+    var cards = Array.prototype.slice.call(stack.querySelectorAll(".stack-card"));
     var sheets = cards.map(function (card) {
-      return card.querySelector(".case__sheet");
+      return card.querySelector(".stack-card__sheet");
     });
     var tiltQuery = window.matchMedia(
       "(min-width: 1000px) and (min-height: 630px)"

@@ -964,27 +964,14 @@ a {
   font-size: 1.12rem;
 }
 
-.service {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1.15fr) minmax(16rem, 0.85fr);
-  gap: 1.5rem 2rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-  transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;
-}
-
-.service:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
 .service__index {
-  margin: 0;
+  margin: 0 0 0.85rem;
   font-size: clamp(2rem, 3vw, 2.8rem);
   line-height: 0.9;
   color: var(--seal);
 }
 
-.service h3 {
+.stack-card__main h3 {
   margin-bottom: 0.65rem;
   font-family: var(--serif);
   font-size: clamp(1.8rem, 3vw, 2.7rem);
@@ -993,7 +980,7 @@ a {
   line-height: 1.02;
 }
 
-.service__main p,
+.stack-card__main p,
 .service__points {
   color: var(--ink-soft);
   font-weight: 300;
@@ -1010,46 +997,99 @@ a {
   border-top: 1px solid var(--line);
 }
 
-.service:hover {
-  background: var(--indigo);
-  color: var(--paper);
-  margin-inline: calc(var(--pad) * -1);
-  padding-inline: var(--pad);
-}
-
-.service:hover .service__main p,
-.service:hover .service__points,
-.service:hover .service__index {
-  color: #f4efe6;
-}
-
-.service:hover .service__points li,
-.service:hover {
-  border-color: rgba(246, 241, 231, 0.18);
+.band--services {
+  background:
+    linear-gradient(180deg, transparent, rgba(28, 25, 22, 0.03) 12rem),
+    var(--paper);
 }
 
 .band--work {
-  overflow-x: clip;
   background:
     linear-gradient(180deg, rgba(28, 25, 22, 0.03), transparent 8rem),
     var(--paper-deep);
 }
 
-.work__stack {
+.band--agencies .band__intro h2 {
+  max-width: 22ch;
+}
+
+.agency-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agency-points li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.agency-points li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.agency-points span {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 0.9;
+  color: var(--seal);
+}
+
+.agency-points h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.agency-points p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+.agencies__close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2rem;
+  align-items: center;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.agencies__close > p:first-child {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--ink-soft);
+  font-weight: 300;
+  font-size: 1.05rem;
+}
+
+.agencies__close > p:last-child {
+  margin: 0;
+}
+
+.card-stack {
   display: flex;
   flex-direction: column;
   gap: 22svh;
+  /* Short runway so the last card can settle at sticky top without a dead scroll void. */
+  padding-bottom: 18svh;
   margin-bottom: 0.85rem;
 }
 
-.work__stack .case {
+.stack-card {
   position: sticky;
   top: calc(var(--header) + 0.85rem);
   z-index: 1;
   display: flex;
   flex-direction: column;
-  height: auto;
-  margin-bottom: 0;
+  margin: 0;
   padding: 0;
   overflow: visible;
   background: transparent;
@@ -1058,14 +1098,14 @@ a {
 }
 
 /* Rotate the sheet, not the sticky article. A transform on the sticky box would unpin it. */
-.work__stack .case__sheet {
+.stack-card__sheet {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
-  gap: clamp(1rem, 2.5vw, 2rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   height: auto;
-  padding: clamp(1rem, 2vw, 1.4rem);
+  padding: clamp(1.35rem, 2.5vw, 2rem);
   overflow: hidden;
   background: #fffdf8;
   border: 1px solid rgba(28, 25, 22, 0.12);
@@ -1076,7 +1116,7 @@ a {
   transform-origin: 50% 90%;
 }
 
-.work__stack .case__sheet::after {
+.stack-card__sheet::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1087,44 +1127,46 @@ a {
   transition: opacity 0.35s ease;
 }
 
-.work__stack .case.is-behind .case__sheet::after {
+.stack-card.is-behind .stack-card__sheet::after {
   opacity: 1;
 }
 
-.work__stack .case.is-front .case__sheet {
+.stack-card.is-front .stack-card__sheet {
   box-shadow:
     0 0.85rem 1.6rem rgba(28, 25, 22, 0.2),
     0 1.8rem 3.6rem rgba(28, 25, 22, 0.28);
 }
 
-.work__stack .case:nth-child(2) {
+.stack-card:nth-child(2) {
   z-index: 2;
 }
 
-.work__stack .case:nth-child(3) {
+.stack-card:nth-child(3) {
   z-index: 3;
 }
 
-.work__stack .case__shots {
-  display: block;
+.stack-card:nth-child(4) {
+  z-index: 4;
 }
 
-.work__stack .case__shots figure {
-  height: auto;
-  background: transparent;
-  border: 0;
-}
-
-.work__stack .case__shots img {
-  width: 100%;
-  height: auto;
+.stack-card:nth-child(5) {
+  z-index: 5;
 }
 
 .case {
-  margin-bottom: 0.85rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-bottom: 0;
   padding: clamp(1rem, 2vw, 1.4rem);
   background: #fffdf8;
+  border: 1px solid rgba(28, 25, 22, 0.12);
+  border-radius: 1.35rem;
   color: var(--ink);
+  box-shadow:
+    0 0.35rem 0.8rem rgba(28, 25, 22, 0.06),
+    0 1rem 2.4rem rgba(28, 25, 22, 0.1);
 }
 
 .case__intro {
@@ -1138,26 +1180,6 @@ a {
 .case__logo {
   width: min(100%, 16rem);
   height: auto;
-}
-
-.case__brand {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  padding: 0.95rem 1.15rem;
-  background: #111;
-}
-
-.case__brand .case__logo {
-  width: 9.5rem;
-}
-
-.case__brand--semata {
-  background: #0a0123;
-}
-
-.case__brand--semata .case__logo {
-  width: 11.5rem;
 }
 
 .case h3 {
@@ -1231,101 +1253,6 @@ a {
   object-fit: contain;
 }
 
-
-.work__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 0.85rem;
-}
-
-.piece {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 280px;
-  padding: 1.35rem;
-  overflow: hidden;
-  background: var(--clay);
-  color: var(--ink);
-}
-
-.piece--moss {
-  background: var(--moss);
-  color: var(--paper);
-}
-
-.piece--wide {
-  min-height: 280px;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.piece:hover {
-  outline: 1px solid var(--seal);
-  outline-offset: -1px;
-}
-
-.piece__art {
-  color: currentColor;
-  opacity: 0.85;
-}
-
-.piece__art svg {
-  width: min(46%, 180px);
-  height: auto;
-}
-
-.piece__art--rules {
-  width: 7rem;
-  height: 4.5rem;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 1px,
-    transparent 1px 0.7rem
-  );
-  opacity: 0.55;
-}
-
-.piece__art--seal {
-  display: grid;
-  place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  border: 1px solid currentColor;
-  font-family: var(--mincho);
-  font-size: 2.4rem;
-  line-height: 1;
-  opacity: 0.8;
-}
-
-.piece__kicker {
-  margin-bottom: 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
-.piece h3 {
-  margin-bottom: 0.55rem;
-  font-family: var(--serif);
-  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.piece__copy p:last-child {
-  max-width: 36rem;
-  font-weight: 300;
-  opacity: 0.88;
-}
-
-.piece--wide .piece__copy {
-  max-width: 40rem;
-}
 
 .principle {
   background: var(--indigo-deep);
@@ -1587,7 +1514,10 @@ a {
   .band--faq .band__intro,
   .principle__inner,
   .contact__inner,
-  .service,
+  .stack-card__sheet,
+  .case,
+  .agency-points li,
+  .agencies__close,
   .site-footer__top {
     grid-template-columns: 1fr;
   }
@@ -1596,13 +1526,6 @@ a {
   .band--faq .band__intro .eyebrow {
     grid-row: auto;
     justify-self: start;
-  }
-
-  .work__stack .case__sheet,
-  .case__intro,
-  .case__shots,
-  .work__grid {
-    grid-template-columns: 1fr;
   }
 
   .hero__panel {
@@ -1725,10 +1648,6 @@ a {
     display: grid;
   }
 
-  .service:hover {
-    margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1739,13 +1658,12 @@ a {
   .marquee__track,
   .js .reveal,
   .js .reveal.is-in,
-  .service,
   .faq__panel,
   .site-nav,
   .nav-toggle__bars,
   .nav-toggle__bars::before,
   .nav-toggle__bars::after,
-  .case__sheet::after,
+  .stack-card__sheet::after,
   .hero__panel::before,
   .hero__enso,
   .hero__hill,
@@ -1766,19 +1684,16 @@ a {
     transform: none;
   }
 
-  .work__stack {
+  .card-stack {
     gap: 0.85rem;
+    padding-bottom: 0;
   }
 
-  .work__stack .case {
+  .stack-card {
     position: relative;
     top: auto;
     height: auto;
     margin-bottom: 0;
     overflow: visible;
-  }
-
-  .work__stack .case__shots img {
-    height: auto;
   }
 }
