@@ -8,7 +8,7 @@
 - APIs: connecting products to payment providers, accounting software, and partner apps, and building APIs partners can plug into.
 - AI integrations: assistants that answer from a business's own documents, and automatic reading of forms, emails, and uploads, with a person checking anything the AI is unsure of.
 - Product design: user research, screen designs, clickable prototypes, and design systems.
-- Vibe-coded apps: audit AI-generated prototypes, harden them for production (auth, data, hosting, monitoring), and ship a codebase the client can own.
+- Vibe-code audits: senior review of AI-generated prototypes, harden them for production (auth, data, hosting, monitoring), and ship a codebase the client can own.
 
 ## Selected work
 

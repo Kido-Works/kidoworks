@@ -998,9 +998,56 @@ a {
 }
 
 .band--services {
+  position: relative;
   background:
     linear-gradient(180deg, transparent, rgba(28, 25, 22, 0.03) 12rem),
     var(--paper);
+}
+
+.band--services > .band__intro,
+.band--services > .card-stack {
+  position: relative;
+  z-index: 1;
+}
+
+.services-scape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.services-scape__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.services-scape__blossom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-blossom-pulse 5.5s ease-in-out infinite;
+}
+
+.services-scape__blossom:nth-of-type(2) {
+  animation-delay: -1.1s;
+}
+
+.services-scape__blossom:nth-of-type(3) {
+  animation-delay: -2.2s;
+}
+
+.services-scape__blossom:nth-of-type(4) {
+  animation-delay: -3.4s;
+}
+
+.services-scape__petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
 .band--work {
@@ -1670,12 +1717,14 @@ a {
   .hero__mist,
   .hero__blossom,
   .hero__seal,
-  .hero__petal {
+  .hero__petal,
+  .services-scape__blossom {
     animation: none !important;
     transition: none !important;
   }
 
-  .hero__petals {
+  .hero__petals,
+  .services-scape__petals {
     display: none;
   }
 
