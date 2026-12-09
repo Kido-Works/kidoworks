@@ -1211,9 +1211,19 @@ a {
   border: 1px solid rgba(28, 25, 22, 0.12);
   border-radius: 1.35rem;
   color: var(--ink);
+  text-decoration: none;
   box-shadow:
     0 0.35rem 0.8rem rgba(28, 25, 22, 0.06),
     0 1rem 2.4rem rgba(28, 25, 22, 0.1);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+a.case:hover {
+  border-color: var(--seal);
+  box-shadow:
+    0 0.55rem 1.2rem rgba(28, 25, 22, 0.09),
+    0 1.4rem 3rem rgba(28, 25, 22, 0.14);
+  transform: translateY(-2px);
 }
 
 .case__intro {
